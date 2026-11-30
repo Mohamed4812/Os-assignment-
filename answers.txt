@@ -1,0 +1,20 @@
+Assignment 2
+
+1. Lab 5 Code Examples
+
+process_creation.c
+In this code, I used fork() to create a child process. Once fork() is called, the program splits into two processes: the parent and the child. If fork() returns 0, I know I'm in the child process. If it returns a positive number, that's the parent process. If it returns a negative number, the fork failed. Both processes just print their own PID using getpid().
+
+file1.c and file2.c
+Here I split the program into two C files to see how linking works. I put the hello() function inside file1.c, and in file2.c I declared it and called it inside main(). When I compile both files together with gcc, it links the call in file2.c to the function in file1.c and gives me one executable (output_program).
+
+simple_program.c
+This is just a basic C program that prints a line using printf(). After compiling it, I ran ldd simple_program in the terminal to check which shared libraries (like libc.so.6) get loaded when the program runs.
+
+
+2. What is the job of the Linker?
+After the compiler turns my C code into object files, the linker takes those files and combines them into a single executable. Basically, it connects function calls and variables between different files (like linking hello() from file2.c to file1.c) and attaches any libraries the code needs.
+
+
+3. What is the job of the Loader?
+The loader is part of the OS that actually gets the program running. When I run an executable in the terminal, the loader copies it from storage into RAM, sets up its memory, loads the shared libraries it needs (the ones shown by ldd), and starts running the code from main().
